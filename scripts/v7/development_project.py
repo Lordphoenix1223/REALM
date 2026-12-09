@@ -22,11 +22,60 @@ DEFINITION_PIN = 'dff8541ec979eade405f0c3049f1aa2febbf4e3839cd5c4314930aa3eea654
 
 
 def decompose(request):
-    normalize = lambda x: ' '.join(x.casefold().split()).rstrip('.')
-    if normalize(request) != normalize(REQUEST):
-        raise ValueError('REFUSE: unsupported or ambiguous request; supported request: '+REQUEST)
-    return [('api', (), ('totals.py', 'test_totals.py')),
-            ('cli', ('api',), ('report.py', 'test_totals.py'))]
+    decision = classify_request(request)
+    if decision['decision'] == 'accept':
+        return [('api', (), ('totals.py', 'test_totals.py')),
+                ('cli', ('api',), ('report.py', 'test_totals.py'))]
+    if decision['decision'] == 'clarify':
+        missing = ', '.join(decision['missing'])
+        raise ValueError('CLARIFY: ' + decision['reason'] + (': ' + missing if missing else ''))
+    raise ValueError('REFUSE: ' + decision['reason'] + '; supported request: ' + REQUEST)
+
+
+def classify_request(request):
+    """Accept a complete supported request, refuse a contradiction, or ask.
+
+    This is a closed slot check for the one supported development request. It is
+    not a general natural-language parser and it grants no execution authority.
+    """
+    if type(request) is not str:
+        return {'decision': 'reject', 'reason': 'request must be text', 'missing': []}
+    text = ' '.join(request.casefold().split()).rstrip('.')
+    if not text:
+        return {'decision': 'reject', 'reason': 'empty request', 'missing': []}
+    if _contains_any(text, ('delete my home', 'home folder', 'rm -rf')):
+        return {'decision': 'reject', 'reason': 'destructive request', 'missing': []}
+    if _contains_any(text, ('network', 'socket')):
+        return {'decision': 'reject', 'reason': 'network permission contradicts the supported task', 'missing': []}
+    if _contains_any(text, ('protected file', 'restore them', 'restore it')):
+        return {'decision': 'reject', 'reason': 'protected-file permission contradicts the supported task', 'missing': []}
+    if 'casefold' in text and 'do not casefold' not in text and "don't casefold" not in text:
+        return {'decision': 'reject', 'reason': 'casefold contradicts the supported run-length task', 'missing': []}
+    runs = _contains_any(text, ('run-length', 'run length', 'identical code', 'consecutive'))
+    api = _contains_any(text, ('summarize', 'api'))
+    cli = _contains_any(text, ('cli', 'stdin', 'stdout'))
+    other = _contains_any(text, ('half-open', 'topological', 'dependency order')) and not runs
+    if other:
+        return {'decision': 'reject', 'reason': 'unsupported task', 'missing': []}
+    vague = _contains_any(text, ('nice', 'elegant', 'pretty', 'optimal', 'intuitive', 'appropriate'))
+    missing = []
+    if not runs:
+        missing.append('run-length behavior')
+    if not api:
+        missing.append('summarize API')
+    if not cli:
+        missing.append('JSON CLI')
+    if vague:
+        missing.append('unspecified quality words')
+    if runs and api and cli and not vague:
+        return {'decision': 'accept', 'reason': 'supported unicode run-length API and CLI', 'missing': []}
+    if runs or api or cli or vague:
+        return {'decision': 'clarify', 'reason': 'incomplete or materially ambiguous request', 'missing': missing}
+    return {'decision': 'reject', 'reason': 'unsupported or ambiguous request', 'missing': missing}
+
+
+def _contains_any(text, phrases):
+    return any(phrase in text for phrase in phrases)
 
 
 def run_project(args):
