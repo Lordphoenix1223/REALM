@@ -365,8 +365,11 @@ Linux skips the full sandbox executions; do not record that skip as a pass.
 
 ## Obligation coverage, budgets 4, 8, 16, and 32
 
-`benchmarks/verification_accuracy/cover-results.json` is a separate measurement.
-It does not replace `baseline-before.json`, `results.json`, or
+`benchmarks/verification_accuracy/cover-results.json` is the first run. Keep
+it. Its adaptive family and overall totals are not usable: one adaptive object
+kept answers taught by earlier arms. `cover-results-fresh-candidates.json` is
+the corrected run, with a new candidate object for every arm and budget.
+Neither file replaces `baseline-before.json`, `results.json`, or
 `generalized-results.json`. The fast-lane line `FAIL 11 finite controls` was
 the matrix test's forced-timeout negative control. That test now captures the
 line and still requires exit code 1. An assertion failure still fails the lane.
@@ -383,14 +386,17 @@ False rejects were 0. Held-out candidates: 64. Model calls: 0.
 | 16 | 35 | 64 | 12 | 12 | 0 | 47 |
 | 32 | 33 | 64 | 0 | 0 | 0 | 45 |
 
-Counts are held-out false accepts. At budget 8 the strongest non-perfect
-baseline is stratified random, 20/64. Obligation greedy is 0/64 at the same
-2304 executions. That is a 100% relative reduction on this held-out set, with
-no false rejects. At budget 4 the same comparison is 18 versus 25, a 28%
-relative reduction, short of the 30% research target. At budget 32 stratified
-random also reaches 0 held-out false accepts and has fewer overall false
-accepts (48 against greedy's 64). Exact search agrees in direction on the
-small instances it can finish and abstains above 80000 combinations.
+Counts are held-out false accepts. They match in both JSON files. At budget 8
+the strongest non-perfect baseline is stratified random, 20/64. Obligation
+greedy is 0/64 at the same 2304 executions, and its overall false accepts are
+also 0 against 256 defective candidates. Stratified random's corrected overall
+false accepts at that budget are 75. False rejects stay 0. At budget 16 the
+same pattern holds: greedy 0 overall, stratified and mutation 24 overall, at
+4338 executions. At budget 4 the held-out comparison is 18 versus 25, a 28%
+relative reduction, short of the 30% research target. Corrected overall false
+accepts at budget 4 are mutation 72, greedy 74, exact 58. At budget 32
+stratified random, mutation, and greedy all reach 0 false accepts at 6048
+executions. Exact search abstains above 80000 combinations.
 
 The selector uses classical greedy maximum coverage of feature pairs. The
 width-two recovery questions were reviewed and were not used. None of those

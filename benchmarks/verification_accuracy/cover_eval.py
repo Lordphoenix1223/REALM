@@ -312,9 +312,11 @@ def evaluate():
             kill[index] = {name for name, function in zip(_names(DISCOVERY[domain]), discovery)
                            if function(item['value']) != reference(spec, item['value'])}
         selectors = _selectors(spec, pool, kill)
-        candidates = _candidates(spec, pool, domain)
         for budget in BUDGETS:
             for arm, selector in selectors.items():
+                # Fresh candidates per arm. An adaptive wrapper must not keep
+                # answers taught by an earlier selector or a smaller budget.
+                candidates = _candidates(spec, pool, domain)
                 bucket = summaries[str(budget)].setdefault(arm, _blank())
                 started = time.perf_counter()
                 selected = selector(budget)
@@ -354,6 +356,7 @@ def evaluate():
             'Held-out defects are scored after selection and were not used to choose tests.',
             'Width-two recovery was reviewed and not used. Its open problems are not solved here.',
             'Exact search abstains when the combination count exceeds 80000.',
+            'Each arm receives new candidate objects. Adaptive memory does not cross arms or budgets.',
         ],
         'arms': summaries,
     }
