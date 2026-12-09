@@ -36,6 +36,9 @@ def main():
     run(sys.executable, '-B', '-m', 'unittest', *[
         'tools.test_walkthrough.WalkthroughTests.test_'+name for name in static_tests])
     if (ROOT/'integrations/python/tests/test_protocol.py').exists():
+        # The matrix test forces every control to time out and requires the
+        # matrix process to exit 1. That FAIL line is captured inside the test.
+        # An assertion failure still makes this command exit nonzero.
         run(sys.executable, '-B', '-m', 'unittest', 'discover', '-s',
             'integrations/python/tests', '-p', 'test_protocol.py', '-v')
     run(sys.executable, '-B', '-m', 'unittest', 'tools.test_coding_safety', 'tools.test_release_manifest', '-v')
@@ -54,7 +57,8 @@ def main():
         ENV['PYTHONPATH'] = str(ROOT/'scripts/v7')
         modules = ['test_native_input_contract', 'test_native_subtasks', 'test_coding_task_verifier',
                    'test_native_publication_entrypoint', 'test_receiver_project_history', 'test_coding_native_run',
-                   'test_fresh_development_task', 'test_development_project']
+                   'test_fresh_development_task', 'test_development_project',
+                   'test_obligation_cover']
         selectors = ['scripts/v7/'+name+'.py' for name in modules]
         if a.lane == 'v7-interface':
             # The hosted Linux sandbox failed actual conformance (RTM_NEWADDR).

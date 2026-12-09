@@ -1,6 +1,8 @@
 """Fast protocol tests use saved Rust output and process stubs, never a verifier."""
 import copy
+import io
 import json
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 import subprocess
 import sys
@@ -73,13 +75,21 @@ class ProtocolTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.client.record_observations(run,'b','a','l','o')
 
     def test_matrix_retains_all_inconclusive_process_failures(self):
+        """A forced timeout is a negative control, and its FAIL status must exit 1.
+
+        The printed matrix line is captured here. It is not the fast-lane result.
+        An unexpected PASS, a wrong exit code, or a lost row still fails this test.
+        """
         import run_matrix
         with tempfile.TemporaryDirectory() as directory:
             output=Path(directory)/'matrix'
+            captured=io.StringIO()
             with patch.object(sys, 'argv', ['matrix','--checker',sys.executable,'--output',str(output)]), \
-                 patch('realm_client.subprocess.run', side_effect=subprocess.TimeoutExpired('checker',1)):
+                 patch('realm_client.subprocess.run', side_effect=subprocess.TimeoutExpired('checker',1)), \
+                 redirect_stdout(captured), redirect_stderr(captured):
                 with self.assertRaises(SystemExit) as caught:run_matrix.main()
             self.assertEqual(caught.exception.code,1)
+            self.assertIn('FAIL 11 finite controls', captured.getvalue())
             result=json.loads((output/'matrix.json').read_text())
             self.assertEqual(result['status'],'FAIL')
             self.assertEqual(len(result['rows']),11)
