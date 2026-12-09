@@ -51,7 +51,7 @@ def run_project(args):
         write(root/name, encoded(value))
     def check_attempt(task_id, w, attempt):
         argv = [sys.executable,'-B',source/'scripts/v7/coding_task_verifier.py','check-api' if task_id=='api' else 'check',
-                '--candidate',w.candidate,'--output',attempt/'referee','--scope-sha256',pins[task_id],'--seed','20261031',
+                '--candidate',w.candidate,'--output',attempt/'referee','--scope-sha256',pins[task_id],
                 '--development-task',definition,'--development-task-sha256',DEFINITION_PIN]
         result = subprocess.run([str(x) for x in argv], cwd=source, capture_output=True, timeout=180)
         write(attempt/'referee.stdout',result.stdout); write(attempt/'referee.stderr',result.stderr)
@@ -274,7 +274,7 @@ def run_project(args):
         destination, state = Path(stage8['destination']), Path(stage8['state'])
         phase='final-verification'
         run('final-semantic-referee',[sys.executable,'-B',source/'scripts/v7/coding_task_verifier.py','check','--candidate',destination,
-            '--output',root/'final-referee','--scope-sha256',pins['cli'],'--seed','20261031','--development-task',definition,'--development-task-sha256',DEFINITION_PIN])
+            '--output',root/'final-referee','--scope-sha256',pins['cli'],'--development-task',definition,'--development-task-sha256',DEFINITION_PIN])
         # The legacy mechanics commands remain refusal controls only, not the
         # successful final executor. Stage8 owns application and verification.
         control_destination=root/'legacy-control-destination';control_destination.mkdir(mode=0o700)
@@ -313,7 +313,7 @@ def run_project(args):
             nw.request({'tool':'write','path':'totals.py','text':'def summarize(value):\n    return None  # EXPLICIT NEGATIVE CONTROL\n'})
             nw.request({'tool':'write','path':'test_totals.py','text':'# EXPLICIT NEGATIVE CONTROL\nassert True\n'})
             run('controlled-bad-api-referee',[sys.executable,'-B',source/'scripts/v7/coding_task_verifier.py','check-api',
-                '--candidate',nw.candidate,'--output',root/'controlled-bad-api-referee','--scope-sha256',pins['api'],'--seed','20261031',
+                '--candidate',nw.candidate,'--output',root/'controlled-bad-api-referee','--scope-sha256',pins['api'],
                 '--development-task',definition,'--development-task-sha256',DEFINITION_PIN],expected=2)
             negatives.append('controlled-invalid-api-NOT_A_NATURAL_RETRY')
         finally:
