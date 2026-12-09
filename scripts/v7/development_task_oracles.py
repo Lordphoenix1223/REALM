@@ -4,7 +4,6 @@ The transcript auditor deliberately uses different algorithms, not this module.
 """
 import heapq
 import json
-import random
 import re
 
 
@@ -72,13 +71,10 @@ def case_key(value):
 
 
 def held_out_cases(kind, seed, published):
-    """Referee inputs that the published acceptance list does not already contain.
+    """Inputs derived from the kind's domain limits, excluding published examples.
 
-    The fixed inputs are obligations stated by the task definitions: limits above
-    the largest published example, and code points the published strings never
-    use. The seeded inputs repeat those obligations with fresh parameters so a
-    program cannot pass by memorizing one literal. This does not establish
-    complete observation or execution authority.
+    The concrete values come from the shared specification generator. This module
+    still does not decide that a candidate is correct; the oracles do.
     """
     if kind not in ('interval-union', 'dependency-order', 'unicode-runs'):
         raise ValueError('unsupported functional task')
@@ -86,64 +82,8 @@ def held_out_cases(kind, seed, published):
         raise ValueError('bounded seed required')
     if type(published) is not list:
         raise ValueError('published cases required')
-    selected = []
-    seen = {case_key(item) for item in published}
-    for item in _fixed_held_out(kind) + _seeded_held_out(kind, seed):
-        key = case_key(item)
-        if key in seen:
-            continue
-        seen.add(key)
-        selected.append(item)
-    return selected
-
-
-def _fixed_held_out(kind):
-    if kind == 'unicode-runs':
-        return [
-            'q',
-            '\u00df',
-            '\ufb01',
-            '\u2764\ufe0f',
-            'a\u200db',
-            '\U0001f468\u200d\U0001f469\u200d\U0001f467\u200d\U0001f466',
-        ]
-    if kind == 'interval-union':
-        return [
-            [[0, 1], [1, 2]],
-            [[-100, 100]],
-            [[index, index + 1] for index in range(9)],
-            [[0, 1]] * 32,
-            [[0, 1]] * 33,
-        ]
-    return [
-        {'nodes': ['b', 'a'], 'edges': []},
-        {'nodes': list('abcdef'), 'edges': []},
-        {'nodes': list('abcdefgh'), 'edges': []},
-    ]
-
-
-def _seeded_held_out(kind, seed):
-    rng = random.Random(seed)
-    if kind == 'unicode-runs':
-        alphabet = ['q', 'z', '\u00df', '\ufb01', '\u200d', '\ufe0f', 'a', 'b']
-        return [
-            'q' + rng.choice(['a', 'b', 'z']),
-            '\ufb01' + rng.choice(['a', 'q']),
-            rng.choice(['a', 'b', 'q']) + '\u200d' + rng.choice(['a', 'b', 'z']),
-            '\u2764\ufe0f' + rng.choice(['a', 'q']),
-        ]
-    if kind == 'interval-union':
-        start = rng.randint(-40, 20)
-        return [
-            [[start + index, start + index + 1] for index in range(9)],
-            [[rng.randint(0, 3), rng.randint(4, 7)]] * 33,
-        ]
-    names = [chr(ord('a') + index) for index in range(8)]
-    six = rng.sample(names, 6)
-    return [
-        {'nodes': six, 'edges': []},
-        {'nodes': names, 'edges': []},
-    ]
+    from specification_schedule import held_out_for_kind
+    return held_out_for_kind(kind, seed, published)
 
 
 def specification_conflicts(task):

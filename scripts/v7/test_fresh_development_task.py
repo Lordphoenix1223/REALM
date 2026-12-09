@@ -135,6 +135,37 @@ class HeldOutSchedule(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertEqual(expected(kind, value), auditor.functional_oracle(kind, value))
 
+    def test_memorizer_of_the_public_seed_fails_a_sealed_seed(self):
+        import stat
+        from development_task_oracles import case_key, expected, held_out_cases
+        from specification_schedule import seal_referee_seed
+        kind = 'unicode-runs'
+        path = Path(__file__).parent / 'fresh_tasks' / (kind + '.definition.json')
+        published = json.loads(path.read_bytes())['acceptance_inputs']
+        public = held_out_cases(kind, 20261031, published)
+        table = {case_key(value): expected(kind, value) for value in published + public}
+
+        def memorizer(value):
+            if case_key(value) not in table:
+                return {'runs': [{'text': '?', 'count': 1}], 'length': 1}
+            result = table[case_key(value)]
+            if result is None:
+                raise ValueError('rejected')
+            return result
+
+        with tempfile.TemporaryDirectory() as temporary:
+            referee = Path(temporary) / 'referee'
+            seed = seal_referee_seed(referee, 7)
+            record = referee / 'referee-seed.json'
+            self.assertEqual(stat.S_IMODE(record.stat().st_mode), 0o600)
+            self.assertNotEqual(seed, 20261031)
+            private = held_out_cases(kind, seed, published)
+        self.assertTrue(private)
+        self.assertTrue(any(case_key(value) not in table for value in private))
+        self.assertTrue(all(case_key(value) in table for value in public))
+        self.assertTrue(all(expected(kind, value) is None or memorizer(value) == expected(kind, value)
+                            for value in public))
+
 
 @unittest.skipUnless(platform.system() == 'Darwin',
                      'macOS Seatbelt execution; hosted Linux sandbox remains refused')
