@@ -71,10 +71,10 @@ written. History was not rewritten to remove it.
 | `8f7141bd0f06cec5522c5ca949b2382f17a06800` | test(v7): compare generation strategies on 54 unseen specs |
 | `0151445ee9a6349c22b3139f32068c7b06dcfbc9` | fix(v7): retain unseen format characters in string boundaries |
 
-The draft pull request URL is filled in at the bottom of this file after GitHub
-confirms it. One draft PR contains the whole stack. The commits are
-sequentially dependent, so separate PRs would be overlapping diffs of one
-branch rather than independent changes.
+One draft PR contains the whole stack. The commits are sequentially dependent,
+so separate PRs would be overlapping diffs of one branch rather than
+independent changes. The confirmed draft is
+https://github.com/Lordphoenix1223/REALM/pull/12.
 
 Local bundles, outside the repository:
 
@@ -449,9 +449,20 @@ Observed on Darwin, 9 December 2026.
 
 Destination checked with `gh repo view`: `Lordphoenix1223/REALM`, default branch
 `main`, URL `https://github.com/Lordphoenix1223/REALM`. The local `origin`
-remote is `https://github.com/Lordphoenix1223/REALM.git`.
+remote is `https://github.com/Lordphoenix1223/REALM.git`. `origin/main` was
+`650b4205fb75b7e366072d81d89ccbd9fe30c5e4` at publication. It was not updated.
 
-Draft pull request: see the last commit's final section if this paragraph has
-been updated. Until that URL is present, publication has not been verified.
+Verified on GitHub after the handoff commit `5b15b7f16f25ba38412dc4b80359b56e75489f64`:
 
-Final bundle and SHA-256: filled in after the bundle is written.
+- Branch: https://github.com/Lordphoenix1223/REALM/tree/codex/verification-accuracy-20261209
+- Draft pull request: https://github.com/Lordphoenix1223/REALM/pull/12
+- The pull request was open, draft, based on `main`, and its head SHA matched
+  the local branch and the remote branch API.
+
+A later commit records this URL. The complete local bundle is made from the
+branch after that commit. Its SHA-256 is stored beside the bundle, not inside
+it:
+
+`/Users/artinkennedy/REALM-verification-accuracy-final-20261209.bundle`
+
+`/Users/artinkennedy/REALM-verification-accuracy-final-20261209.bundle.sha256`
