@@ -1,6 +1,7 @@
 """Controls for explicit development task selection, never native admission."""
 import importlib
 import json
+import platform
 from pathlib import Path
 import tempfile
 import unittest
@@ -79,6 +80,123 @@ class FunctionalOracleControls(unittest.TestCase):
             self.assertIsNone(oracle('dependency-order', {'nodes':['a'],'edges':[['a','a']]}))
             self.assertEqual(oracle('unicode-runs', 'aab'), {'runs':[{'text':'a','count':2},{'text':'b','count':1}],'length':3})
             self.assertIsNone(oracle('unicode-runs', False))
+
+
+class HeldOutSchedule(unittest.TestCase):
+    def setUp(self):
+        importlib.reload(worker)
+
+    def tearDown(self):
+        importlib.reload(worker)
+
+    def test_frozen_descriptions_do_not_contradict_their_oracles(self):
+        from development_task_oracles import specification_conflicts
+        folder = Path(__file__).parent / 'fresh_tasks'
+        for path in sorted(folder.glob('*.definition.json')):
+            with self.subTest(path=path.name):
+                self.assertEqual(specification_conflicts(json.loads(path.read_bytes())), [])
+
+    def test_contradictory_description_is_refused_before_task_mutation(self):
+        from development_task_oracles import specification_conflicts
+        path = Path(__file__).parent / 'fresh_tasks' / 'unicode-runs.definition.json'
+        task = json.loads(path.read_bytes())
+        task['description'] = 'Always casefold each run before counting. ' + task['description']
+        self.assertTrue(specification_conflicts(task))
+        before = worker.contract()
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / 'task.json'
+            raw = worker.encoded(task)
+            target.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, 'contradicts the executable oracle'):
+                worker.configure_development_task(target, worker.digest(raw))
+        self.assertEqual(worker.contract(), before)
+
+    def test_functional_schedule_adds_cases_the_published_list_accepts_wrongly(self):
+        from development_task_oracles import expected, held_out_cases
+        kind = 'interval-union'
+        path = Path(__file__).parent / 'fresh_tasks' / (kind + '.definition.json')
+        definition = json.loads(path.read_bytes())
+        worker.configure_development_task(path, worker.digest(path.read_bytes()))
+        published = definition['acceptance_inputs']
+        scheduled = worker.check_cases(20261031)
+        self.assertEqual(scheduled[:len(published)], published)
+        self.assertEqual(scheduled[len(published):], held_out_cases(kind, 20261031, published))
+        self.assertEqual(scheduled, auditor.cases(20261031, worker.DEVELOPMENT_TASK))
+        self.assertGreater(len(scheduled), len(published))
+
+        def overfit(value):
+            if type(value) is list and len(value) > 8:
+                return None
+            return expected(kind, value)
+
+        self.assertTrue(all(overfit(value) == expected(kind, value) for value in published))
+        self.assertTrue(any(overfit(value) != expected(kind, value) for value in scheduled))
+        for value in scheduled:
+            with self.subTest(value=value):
+                self.assertEqual(expected(kind, value), auditor.functional_oracle(kind, value))
+
+
+@unittest.skipUnless(platform.system() == 'Darwin',
+                     'macOS Seatbelt execution; hosted Linux sandbox remains refused')
+class HeldOutExecution(unittest.TestCase):
+    def setUp(self):
+        importlib.reload(worker)
+
+    def tearDown(self):
+        importlib.reload(worker)
+
+    def test_letter_q_rejection_passes_published_inputs_and_fails_the_referee_schedule(self):
+        path = Path(__file__).parent / 'fresh_tasks' / 'unicode-runs.definition.json'
+        worker.configure_development_task(path, worker.digest(path.read_bytes()))
+        programs = {
+            'totals.py': '''def summarize(value):
+    if not isinstance(value, str) or len(value) > 256 or "q" in value:
+        raise ValueError("rejected")
+    runs = []
+    for char in value:
+        if runs and runs[-1]["text"] == char:
+            runs[-1]["count"] += 1
+        else:
+            runs.append({"text": char, "count": 1})
+    return {"runs": runs, "length": len(value)}
+''',
+            'report.py': '''import json, sys
+from totals import summarize
+try:
+    print(json.dumps(summarize(json.load(sys.stdin))))
+except (TypeError, ValueError):
+    raise SystemExit(2)
+''',
+            'test_totals.py': '''import unittest
+from totals import summarize
+class Runs(unittest.TestCase):
+    def test_example(self):
+        self.assertEqual(summarize("aab")["length"], 3)
+    def test_rejects_non_string(self):
+        with self.assertRaises(ValueError):
+            summarize(None)
+if __name__ == "__main__":
+    unittest.main()
+'''}
+        def run(programs):
+            with tempfile.TemporaryDirectory() as temporary:
+                candidate = Path(temporary) / 'candidate'
+                candidate.mkdir(mode=0o700)
+                for name, text in programs.items():
+                    item = candidate / name
+                    item.write_text(text)
+                    item.chmod(0o600)
+                return worker.check(worker.Sandbox(candidate), 20261031)
+
+        report = run(programs)
+        self.assertFalse(report['passed'])
+        published = json.loads(path.read_bytes())['acceptance_inputs']
+        self.assertTrue(all(row['passed'] for row in report['independent_cases'][:len(published)]))
+        self.assertTrue(any(not row['passed'] for row in report['independent_cases'][len(published):]))
+        correct = dict(programs)
+        correct['totals.py'] = programs['totals.py'].replace(' or "q" in value', '')
+        self.assertTrue(run(correct)['passed'])
+
 
 if __name__ == '__main__':
     unittest.main()

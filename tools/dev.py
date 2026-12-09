@@ -53,7 +53,8 @@ def main():
         ENV['REALM_NATIVE_BINARY'] = str(target/'debug/coding_submission_probe')
         ENV['PYTHONPATH'] = str(ROOT/'scripts/v7')
         modules = ['test_native_input_contract', 'test_native_subtasks', 'test_coding_task_verifier',
-                   'test_native_publication_entrypoint', 'test_receiver_project_history', 'test_coding_native_run']
+                   'test_native_publication_entrypoint', 'test_receiver_project_history', 'test_coding_native_run',
+                   'test_fresh_development_task', 'test_development_project']
         selectors = ['scripts/v7/'+name+'.py' for name in modules]
         if a.lane == 'v7-interface':
             # The hosted Linux sandbox failed actual conformance (RTM_NEWADDR).

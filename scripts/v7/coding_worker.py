@@ -94,6 +94,7 @@ def configure_development_task(path, pin):
                 type(task['acceptance_inputs']) is not list or
                 not 1 <= len(task['acceptance_inputs']) <= 32):
             raise ValueError('unsupported functional task definition')
+        _refuse_contradictory_description(task)
         DEVELOPMENT_TASK = {k: task[k] for k in ('id', 'kind', 'acceptance_inputs')}
         DEVELOPMENT_TASK['definition_sha256'] = pin
         DESCRIPTION, BASELINE = task['description'], task['baseline']
@@ -109,9 +110,17 @@ def configure_development_task(path, pin):
             or task["normalization"] not in ("casefold", "nfc")
             or type(task["omit_zero"]) is not bool):
         raise ValueError("unsupported fresh development task definition")
+    _refuse_contradictory_description(task)
     DEVELOPMENT_TASK = {"id": task["id"], "normalization": task["normalization"],
                         "omit_zero": task["omit_zero"], "definition_sha256": pin}
     DESCRIPTION, BASELINE = task["description"], task["baseline"]
+
+
+def _refuse_contradictory_description(task):
+    from development_task_oracles import specification_conflicts
+    conflicts = specification_conflicts(task)
+    if conflicts:
+        raise ValueError('REFUSE: description contradicts the executable oracle: ' + '; '.join(conflicts))
 
 
 def regular_read(fd, name):
@@ -340,6 +349,10 @@ def expected(records):
 
 
 def check_cases(seed):
+    if DEVELOPMENT_TASK is not None and "kind" in DEVELOPMENT_TASK:
+        from development_task_oracles import held_out_cases
+        published = DEVELOPMENT_TASK["acceptance_inputs"]
+        return list(published) + held_out_cases(DEVELOPMENT_TASK["kind"], seed, published)
     rng = random.Random(seed)
     cases = [[], [{"category": " B ", "amount": 4}, {"category": "A", "amount": -7},
                   {"category": "B", "amount": -9}], {}, [None],
@@ -353,8 +366,6 @@ def check_cases(seed):
     for _ in range(8):
         cases.append([{"category": rng.choice(["A", "z", " B ", "é"]),
                        "amount": rng.randint(-10000, 10000)} for _ in range(rng.randint(1, 16))])
-    if DEVELOPMENT_TASK is not None and "kind" in DEVELOPMENT_TASK:
-        cases = DEVELOPMENT_TASK["acceptance_inputs"]
     return cases
 
 

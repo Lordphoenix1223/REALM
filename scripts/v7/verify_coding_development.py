@@ -180,7 +180,9 @@ def oracle(records, profile=None):
 def cases(seed, profile=None):
     require(type(seed) is int and 0 <= seed < 2 ** 128, "invalid checker seed")
     if profile is not None and "kind" in profile:
-        return profile["acceptance_inputs"]
+        from development_task_oracles import held_out_cases
+        published = profile["acceptance_inputs"]
+        return list(published) + held_out_cases(profile["kind"], seed, published)
     fixed = [[], [{"category": " B ", "amount": 4}, {"category": "A", "amount": -7},
                   {"category": "B", "amount": -9}], {}, [None],
              [{"category": "A", "amount": True}], [{"category": " ", "amount": 1}],

@@ -265,7 +265,7 @@ def _verify_api(candidate, output, scope_pin, seed, *, native,packet_bytes=None)
     guard = platform.system() == 'Linux'
     sandbox = worker.Sandbox(candidate, evidence_channel_guard=guard)
     conformance = worker.conformance(sandbox, sentinel)
-    api = api_checks(sandbox, [{'input': x} for x in (worker.check_cases(seed) if native else worker.DEVELOPMENT_TASK['acceptance_inputs'])], strict_value_error=True)
+    api = api_checks(sandbox, [{'input': x} for x in worker.check_cases(seed)], strict_value_error=True)
     code, out, err = sandbox.run('test_totals.py', b'')
     mutant = output/'frozen-baseline-mutant'; mutant.mkdir(mode=0o700)
     for name in worker.FILES:
