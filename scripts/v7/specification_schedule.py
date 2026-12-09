@@ -95,7 +95,7 @@ def boundaries(spec, published):
     domain = spec['domain']
     if domain == 'string':
         limit = spec['max_length']
-        unseen = [symbol for symbol in UNIVERSE if not _published_contains(published, symbol)][:4]
+        unseen = [symbol for symbol in UNIVERSE if not _published_contains(published, symbol)]
         return ['', 'a' * limit, 'a' * (limit + 1), None, True, 0, []] + unseen
     if domain == 'intervals':
         low, high, limit = spec['low'], spec['high'], spec['max_items']

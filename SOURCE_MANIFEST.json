@@ -275,7 +275,7 @@
     "scripts/v7/reproduce_mapping_boundary.sh": "b83ca4b4b12bcb49936d564111782db262dd3fb7d32d59f35f12bd9bc096f23f",
     "scripts/v7/run_development_vertical.py": "aece7470ee618c49dff09e36508ad74818f27e277ab0d85569710083f36db94f",
     "scripts/v7/same_run_gauntlet.py": "37872d8c11ec3f0ccf45cbdeb30e1a2531b9ef3dfe7a7346eb825324d50f8ea6",
-    "scripts/v7/specification_schedule.py": "fd1fcb6042155cf5328b707a3bef2b792a72f1ae4a44997c8dc7f8bfb8f4224b",
+    "scripts/v7/specification_schedule.py": "944fcdcdf3f93611bc3a265fb1d444ddc1b9f02ab7cc8ceb1cfd89d2ba176018",
     "scripts/v7/stage8_enforcement.py": "1489edce175f37cb16ccfb31a03894c16ef25aaa4f9d9854fb82fb67b22533c3",
     "scripts/v7/test_audit_termination.py": "f50db2e56e9b8b59def96bfc4284b360adeeb212dc9fc409837f4c9fca9a8704",
     "scripts/v7/test_candidate_channel_guard.py": "0150c548bf967af04b31856f449558c8aceca57c65a345c9a724e8e57b54d063",
