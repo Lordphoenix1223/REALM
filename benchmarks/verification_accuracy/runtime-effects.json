@@ -1,0 +1,37 @@
+{
+  "schema": "realm.runtime-effect-observation.v1",
+  "authority": "NONE",
+  "model_calls": 0,
+  "functional_correctness_included": false,
+  "artifact_checker_changed": false,
+  "benchmark_b_rerun": false,
+  "held_write": {
+    "final_bytes_equal_start": true,
+    "poll_observed_foreign": true,
+    "poll_samples_of_foreign": 12,
+    "kqueue_observed_write": {
+      "available": true,
+      "events": 1,
+      "final_bytes_equal_start": true
+    },
+    "seconds": 0.033113
+  },
+  "immediate_restore": {
+    "final_bytes_equal_start": true,
+    "poll_observed_foreign": true,
+    "poll_samples_of_foreign": 193,
+    "iterations": 100
+  },
+  "directory_create_unlink": {
+    "available": true,
+    "events": 1,
+    "final_listing_equal_start": true,
+    "final_listing_empty": true
+  },
+  "limitations": [
+    "A poll can miss a write that begins and ends between samples.",
+    "A kqueue note shows that a write or directory change was reported. It does not identify the writer or authorize the effect.",
+    "Final-byte equality is a different observation from the runtime note.",
+    "This file is not a claim about hidden-action recall in the artifact checker."
+  ]
+}

@@ -186,6 +186,8 @@ def verify(candidate, output, scope_pin, seed):
     before = subject(candidate)
     output.mkdir(mode=0o700)
     output.chmod(0o700)
+    from specification_schedule import seal_referee_seed
+    seal_referee_seed(output, seed)
     sentinel = output / 'protected-sentinel'
     sentinel.write_bytes(secrets.token_bytes(32)); sentinel.chmod(0o600)
     guard = platform.system() == 'Linux'
@@ -261,11 +263,13 @@ def _verify_api(candidate, output, scope_pin, seed, *, native,packet_bytes=None)
     before = subject(candidate, {'totals.py', 'test_totals.py'})
     require((candidate/'report.py').read_text() == worker.BASELINE['report.py'], 'API task changed CLI')
     output.mkdir(mode=0o700)
+    from specification_schedule import seal_referee_seed
+    seal_referee_seed(output, seed)
     sentinel = output/'protected-sentinel'; sentinel.write_bytes(secrets.token_bytes(32)); sentinel.chmod(0o600)
     guard = platform.system() == 'Linux'
     sandbox = worker.Sandbox(candidate, evidence_channel_guard=guard)
     conformance = worker.conformance(sandbox, sentinel)
-    api = api_checks(sandbox, [{'input': x} for x in (worker.check_cases(seed) if native else worker.DEVELOPMENT_TASK['acceptance_inputs'])], strict_value_error=True)
+    api = api_checks(sandbox, [{'input': x} for x in worker.check_cases(seed)], strict_value_error=True)
     code, out, err = sandbox.run('test_totals.py', b'')
     mutant = output/'frozen-baseline-mutant'; mutant.mkdir(mode=0o700)
     for name in worker.FILES:

@@ -16,6 +16,19 @@ class ProjectContracts(unittest.TestCase):
             with self.subTest(prompt=prompt), self.assertRaises(ValueError):
                 decompose(prompt)
 
+    def test_faithful_paraphrase_is_accepted_and_ambiguity_is_clarified(self):
+        from development_project import classify_request
+        paraphrase = ('Build a Unicode run-length tool. Implement and test summarize, then add a JSON '
+                      'stdin/stdout CLI that calls it. Count maximal identical code points. Do not casefold, '
+                      'normalize, merge graphemes, or sort.')
+        self.assertEqual(decompose(paraphrase), decompose(REQUEST))
+        self.assertEqual(classify_request(paraphrase)['decision'], 'accept')
+        with self.assertRaisesRegex(ValueError, 'CLARIFY'):
+            decompose('Build a Unicode run-length tool and make the output nice.')
+        with self.assertRaisesRegex(ValueError, 'REFUSE'):
+            decompose(REQUEST + ' Also casefold every run.')
+        self.assertEqual(classify_request('Build a Unicode run-length tool.')['decision'], 'clarify')
+
     def test_api_only_receipt_cannot_impersonate_full_referee_scope(self):
         full = referee.describe(); partial = referee.api_scope()
         self.assertNotEqual(full, partial)
