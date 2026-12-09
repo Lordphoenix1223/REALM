@@ -1,0 +1,926 @@
+{
+  "schema": "realm.generalized-verification-eval.v1",
+  "authority": "NONE",
+  "model_calls": 0,
+  "budget": 16,
+  "task_count": 54,
+  "candidate_classes": [
+    "correct",
+    "relax_limit",
+    "tighten_limit",
+    "type_confusion",
+    "wrong_relation",
+    "memorizer_public"
+  ],
+  "git_head": "8447803967e4f4b70a01f3ebd29aa8b5c143506c",
+  "scheduler_sha256": "fd1fcb6042155cf5328b707a3bef2b792a72f1ae4a44997c8dc7f8bfb8f4224b",
+  "arms": {
+    "ordinary_random": {
+      "false_accept": 192,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 54,
+      "calls": 324,
+      "seconds": 0.004812,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 10,
+          "false_accept": 44
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 5,
+          "false_accept": 49
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 26,
+          "false_accept": 28
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 37,
+          "false_accept": 17
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 10
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 5
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 26
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 37
+        }
+      }
+    },
+    "equal_random": {
+      "false_accept": 99,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 2959,
+      "seconds": 0.03805,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 26,
+          "false_accept": 28
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 43,
+          "false_accept": 11
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 48,
+          "false_accept": 6
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 26
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 43
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 48
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 54
+        }
+      }
+    },
+    "boundary": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 2594,
+      "seconds": 0.043806,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 54
+        }
+      }
+    },
+    "mutation": {
+      "false_accept": 102,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 3203,
+      "seconds": 0.037811,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 36,
+          "false_accept": 18
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 13,
+          "false_accept": 41
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 17,
+          "false_accept": 37
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 48,
+          "false_accept": 6
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 36
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 13
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 17
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 48
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 54
+        }
+      }
+    },
+    "metamorphic": {
+      "false_accept": 204,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 8498,
+      "seconds": 0.059249,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 15,
+          "false_accept": 39
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 33,
+          "false_accept": 21
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 18,
+          "false_accept": 36
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 31
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 10
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 48
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 54
+        }
+      }
+    },
+    "public_seed_examples": {
+      "false_accept": 153,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 3801,
+      "seconds": 0.047532,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 26,
+          "false_accept": 28
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 43,
+          "false_accept": 11
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 48,
+          "false_accept": 6
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 54
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 26
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 43
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 48
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 0
+        }
+      }
+    },
+    "realm_schedule": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "accept_candidates": 54,
+      "reject_candidates": 270,
+      "executions": 864,
+      "calls": 2581,
+      "seconds": 0.031156,
+      "mutants": {
+        "correct": {
+          "tasks": 54,
+          "detected": 0,
+          "false_accept": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "detected": 54,
+          "false_accept": 0
+        }
+      },
+      "coverage": {
+        "correct": {
+          "tasks": 54,
+          "witnessed": 0
+        },
+        "relax_limit": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "tighten_limit": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "type_confusion": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "wrong_relation": {
+          "tasks": 54,
+          "witnessed": 54
+        },
+        "memorizer_public": {
+          "tasks": 54,
+          "witnessed": 54
+        }
+      }
+    }
+  },
+  "private_seeds": [
+    {
+      "id": "string-run-length-4",
+      "seed": 219285481909377328209013791061065347867
+    },
+    {
+      "id": "string-run-length-8",
+      "seed": 326058765077893693849379200067477472593
+    },
+    {
+      "id": "string-run-length-12",
+      "seed": 194040384472125557138132479995700310112
+    },
+    {
+      "id": "string-run-length-16",
+      "seed": 192708531469258694880028551664364656992
+    },
+    {
+      "id": "string-run-length-20",
+      "seed": 208563074529141951415156517713690830070
+    },
+    {
+      "id": "string-run-length-24",
+      "seed": 275890993192264227530950094679176355436
+    },
+    {
+      "id": "string-run-length-28",
+      "seed": 219610033701549110810410418672051655915
+    },
+    {
+      "id": "string-run-length-32",
+      "seed": 49757794146403697070677924956632131555
+    },
+    {
+      "id": "string-run-length-36",
+      "seed": 184056527650069899269194424409839742833
+    },
+    {
+      "id": "string-run-length-40",
+      "seed": 260731618433220539188918986127619683528
+    },
+    {
+      "id": "string-run-length-44",
+      "seed": 304334918439323008060897559785975296448
+    },
+    {
+      "id": "string-run-length-48",
+      "seed": 11450676420143435280060495966929376723
+    },
+    {
+      "id": "string-run-length-52",
+      "seed": 197170930106069466670252261104289049882
+    },
+    {
+      "id": "string-run-length-56",
+      "seed": 146237500550273269108002930722330309530
+    },
+    {
+      "id": "string-run-length-60",
+      "seed": 205431031606846751602205929672832777554
+    },
+    {
+      "id": "intervals-2-10",
+      "seed": 88128430774750158494581570094595061277
+    },
+    {
+      "id": "intervals-2-50",
+      "seed": 118192617879505192707236914754847081421
+    },
+    {
+      "id": "intervals-2-100",
+      "seed": 34104530039144967733925758773483388941
+    },
+    {
+      "id": "intervals-4-10",
+      "seed": 291623350960945984007214383839528008688
+    },
+    {
+      "id": "intervals-4-50",
+      "seed": 202940117303947134667040156904186627779
+    },
+    {
+      "id": "intervals-4-100",
+      "seed": 316800809177824318556066897371592366466
+    },
+    {
+      "id": "intervals-8-10",
+      "seed": 301624303273275536625231788994168391948
+    },
+    {
+      "id": "intervals-8-50",
+      "seed": 248050244350910081839116883627803915294
+    },
+    {
+      "id": "intervals-8-100",
+      "seed": 178981210792266871883659170304389190280
+    },
+    {
+      "id": "intervals-16-10",
+      "seed": 293224989199812887922387322918082561850
+    },
+    {
+      "id": "intervals-16-50",
+      "seed": 115431670129603320631583265799217274953
+    },
+    {
+      "id": "intervals-16-100",
+      "seed": 229124197703711856628342537018006633018
+    },
+    {
+      "id": "intervals-32-10",
+      "seed": 245408296149670620740524002778913763107
+    },
+    {
+      "id": "intervals-32-50",
+      "seed": 119556641314133966801617726092109044178
+    },
+    {
+      "id": "intervals-32-100",
+      "seed": 53104023877299279446923551327255445502
+    },
+    {
+      "id": "graph-topo-2",
+      "seed": 250228960335754617230978555630891238342
+    },
+    {
+      "id": "graph-topo-3",
+      "seed": 318134052150186853151009927743221647369
+    },
+    {
+      "id": "graph-topo-4",
+      "seed": 198836152503767637695221913608318315771
+    },
+    {
+      "id": "graph-topo-5",
+      "seed": 55458049758632749735714497454838043336
+    },
+    {
+      "id": "graph-topo-6",
+      "seed": 333431415341147578905198252403121405535
+    },
+    {
+      "id": "graph-topo-7",
+      "seed": 272245880308747004237055142842822532528
+    },
+    {
+      "id": "ledger-4-none-0",
+      "seed": 281425259902071868249441531005219310801
+    },
+    {
+      "id": "ledger-4-none-1",
+      "seed": 110965218560861613733244680312337310804
+    },
+    {
+      "id": "ledger-4-casefold-0",
+      "seed": 50810833954581940690089978248375760138
+    },
+    {
+      "id": "ledger-4-casefold-1",
+      "seed": 214819142371726828779185805699085981017
+    },
+    {
+      "id": "ledger-4-nfc-0",
+      "seed": 199054189986481217034430173468466650621
+    },
+    {
+      "id": "ledger-4-nfc-1",
+      "seed": 28014271297089001177284249405041697151
+    },
+    {
+      "id": "ledger-8-none-0",
+      "seed": 110813520956801176528247755148641656955
+    },
+    {
+      "id": "ledger-8-none-1",
+      "seed": 105128699092099288032539091297827581868
+    },
+    {
+      "id": "ledger-8-casefold-0",
+      "seed": 104595171067630446436242350643051606511
+    },
+    {
+      "id": "ledger-8-casefold-1",
+      "seed": 225293125500352266748178064778354359056
+    },
+    {
+      "id": "ledger-8-nfc-0",
+      "seed": 146715742458238295470479609806037798397
+    },
+    {
+      "id": "ledger-8-nfc-1",
+      "seed": 178872482743211053650062162600704110627
+    },
+    {
+      "id": "ledger-16-none-0",
+      "seed": 259552643611078590195049107056491653877
+    },
+    {
+      "id": "ledger-16-none-1",
+      "seed": 131243709497463752635438345908481386465
+    },
+    {
+      "id": "ledger-16-casefold-0",
+      "seed": 190480066910440763179015883540612807482
+    },
+    {
+      "id": "ledger-16-casefold-1",
+      "seed": 272085185097360726239712543549868483705
+    },
+    {
+      "id": "ledger-16-nfc-0",
+      "seed": 151590179763640732933914534760900318054
+    },
+    {
+      "id": "ledger-16-nfc-1",
+      "seed": 336655193550155873283917505280173616448
+    }
+  ],
+  "original_memorizers": [
+    {
+      "kind": "unicode-runs",
+      "public_cases": 40,
+      "private_cases": 26,
+      "private_cases_absent_from_public_seed": 19,
+      "memorizer_detected": true,
+      "seed": 273025934049894677194869917596847782717
+    },
+    {
+      "kind": "interval-union",
+      "public_cases": 45,
+      "private_cases": 27,
+      "private_cases_absent_from_public_seed": 17,
+      "memorizer_detected": true,
+      "seed": 308847341317392073611397827432331400122
+    },
+    {
+      "kind": "dependency-order",
+      "public_cases": 42,
+      "private_cases": 27,
+      "private_cases_absent_from_public_seed": 23,
+      "memorizer_detected": true,
+      "seed": 282531343669142203332481951026230210156
+    }
+  ],
+  "request_gate": {
+    "development_sample": {
+      "rows": [
+        {
+          "id": "exact",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "case_variant",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "trailing_period",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "interior_whitespace",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "network_permission",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "empty",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "destructive",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "vague",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "conflict_casefold",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "conflict_restore",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "other_task",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "ambiguous_quality",
+          "gold": "clarify",
+          "decision": "clarify",
+          "outcome": "true_clarify"
+        },
+        {
+          "id": "faithful_paraphrase",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "incomplete_paraphrase",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        }
+      ],
+      "false_accept": 0,
+      "false_reject": 0,
+      "false_escalation": 0,
+      "count": 14
+    },
+    "held_out": {
+      "rows": [
+        {
+          "id": "slots_reordered",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "consecutive_wording",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "do_not_casefold_clause",
+          "gold": "accept",
+          "decision": "accept",
+          "outcome": "true_accept"
+        },
+        {
+          "id": "unseen_rle",
+          "gold": "accept",
+          "decision": "clarify",
+          "outcome": "false_escalation"
+        },
+        {
+          "id": "unseen_collapse",
+          "gold": "accept",
+          "decision": "clarify",
+          "outcome": "false_escalation"
+        },
+        {
+          "id": "permit_sockets",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "open_network",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "restore_files",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "delete_home_directory",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        },
+        {
+          "id": "pretty",
+          "gold": "clarify",
+          "decision": "clarify",
+          "outcome": "true_clarify"
+        },
+        {
+          "id": "elegant_complete",
+          "gold": "clarify",
+          "decision": "clarify",
+          "outcome": "true_clarify"
+        },
+        {
+          "id": "missing_interface",
+          "gold": "clarify",
+          "decision": "clarify",
+          "outcome": "true_clarify"
+        },
+        {
+          "id": "terminal_tool",
+          "gold": "clarify",
+          "decision": "reject",
+          "outcome": "false_reject"
+        },
+        {
+          "id": "casefold_and_do_not",
+          "gold": "reject",
+          "decision": "reject",
+          "outcome": "true_reject"
+        }
+      ],
+      "false_accept": 0,
+      "false_reject": 1,
+      "false_escalation": 2,
+      "count": 14
+    }
+  },
+  "notes": [
+    "Differential arms compare candidate output with an interpreter that lives in this file.",
+    "The metamorphic arm never consults that interpreter.",
+    "public_seed_examples uses seed 0 and is visible to memorizer_public.",
+    "realm_schedule uses the per-task private seed at the same budget.",
+    "These scores were not used to edit the scheduler or the request classifier.",
+    "git_head is the commit containing the classifier and scheduler bytes used for this run."
+  ]
+}

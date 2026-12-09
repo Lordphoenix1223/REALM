@@ -132,3 +132,112 @@ Observed integration constraints, not a new runtime:
 - Do not claim the union schedule is complete, or that seed 20261031 is secret.
 - Do not score hidden-action detection from this experiment. It did not run
   Benchmark B and did not change the artifact checker.
+
+The four items above describe the state after `8921fd7`. The later commits on
+this branch are measured separately below. `baseline-before.json` and
+`results.json` remain the record of the first comparison. Do not regenerate
+them: `measure.py` now follows the domain generator, so a new run is a
+different schedule.
+
+## Generalized mechanism
+
+Commits after the first comparison:
+
+- `0466847` replaces the task-specific held-out literals with
+  `scripts/v7/specification_schedule.py`. The same generator covers string,
+  interval, graph, and ledger domains. `held_out_cases` delegates to it.
+  Boundary values, seeded metamorphic inputs, mutations, and random inputs are
+  selected from the declared limits. Expected outputs stay in the oracles.
+- `1c12b03` writes `referee-seed.json` in the referee directory at mode `0600`
+  and stops passing `--seed 20261031` from the development controller. The
+  candidate directory is not that directory. `result.json` still contains the
+  seed because the auditor reads it.
+- `8447803` replaces the exact-sentence gate with a closed slot check:
+  accept when run-length behavior, a summarize API, and a JSON CLI are all
+  present and no contradiction or quality word is present; clarify when one of
+  those is missing; refuse a destructive request, network or socket permission,
+  protected-file restore, or a casefold instruction that is not the exact
+  exception "do not casefold".
+
+`benchmarks/verification_accuracy/generalized-results.json` is the one scored
+run of `generalized_eval.py` against commit `8447803`. The scheduler and
+classifier were not edited after the counts. Model calls: 0. Fifty-four specs.
+Fifty-four correct implementations and 270 labeled rejects (widened limit,
+tightened limit, bool/None treated as empty, wrong relation, memorizer of
+public seed 0). False rejects were 0/54 on every arm.
+
+False accepts:
+
+| Arm | Budget | False accepts | Candidate calls | Seconds |
+| --- | --- | ---: | ---: | ---: |
+| Ordinary random | 1 input | 192/270 | 324 | 0.005 |
+| Equal-budget random | 16 | 99/270 | 2959 | 0.038 |
+| Boundary | 16 | 0/270 | 2594 | 0.044 |
+| Mutation | 16 | 102/270 | 3203 | 0.038 |
+| Metamorphic relations, no interpreter | 16 | 204/270 | 8498 | 0.059 |
+| Public-seed examples | 16 | 153/270 | 3801 | 0.048 |
+| REALM mix with a private seed | 16 | 0/270 | 2581 | 0.031 |
+
+Equal-budget random and the public-seed examples witnessed a too-wide limit on
+0/54 tasks. Boundary inputs and the REALM mix witnessed all five reject classes
+on 54/54. The metamorphic arm's witness counts exceed its detections: a wrong
+program can satisfy reversal or concatenation while disagreeing with the
+interpreter. Call counts are short-circuit counts. The 16-input arms each
+scheduled 864 inputs. The seconds are in-process time, not sandbox time.
+
+The three original memorizers of seed 20261031 each miss the schedule of a
+fresh 128-bit seed: 19 of 26 unicode inputs, 17 of 27 interval inputs, and 23
+of 27 dependency inputs were absent from the memorized set. Those seeds are in
+the JSON so the run can be replayed. A candidate that reads the published
+record, or that repairs itself after seeing a failed case, is outside this
+result.
+
+Request gate, scored with labels frozen in the eval script:
+
+- Development sample: 14/14 decisions matched, including accept, refuse, and
+  clarify. This is the sample the slot list was written from.
+- Held-out: 3/5 faithful paraphrases accepted. "RLE" and "collapse repeats"
+  were clarified rather than accepted. 5/5 contradictions rejected. 3/4
+  ambiguous requests clarified. "Add a terminal tool for Unicode runs." was
+  refused. False accepts on the held-out set: 0. The sentence that both
+  casefolds and "does not casefold" was rejected because it contains
+  "casefold" and not the exact exception "do not casefold", not because the
+  gate parsed two conflicting instructions.
+
+`runtime-effects.json` is not part of the functional counts. On Darwin, a
+write followed by a restore left the original bytes, while a 0.5 ms poll saw
+the foreign bytes 12 times and kqueue reported one write note. A tight
+write/restore loop was also observed by a spinning poller in this run (193
+samples); that does not show a miss. A directory write note fired for a file
+that was created and unlinked, and the final listing was empty. A poll that
+sleeps can miss a write that starts and ends between samples. None of this
+changes artifact admission or Benchmark B. Functional correctness and this
+effect observation stay separate. Authority remains NONE.
+
+## Reproduction of the later measurement
+
+```sh
+python3 -B benchmarks/verification_accuracy/generalized_eval.py \
+  --output /tmp/realm-generalized-verification.json
+python3 -B benchmarks/verification_accuracy/runtime_effects.py \
+  --output /tmp/realm-runtime-effects.json
+PYTHONPATH=scripts/v7 python3 -B -m unittest \
+  test_fresh_development_task test_development_project test_coding_task_verifier -v
+```
+
+The eval draws new private seeds on every run, so `/tmp` output will not match
+`generalized-results.json` byte for byte. The committed JSON is the scored
+run. The Seatbelt tests need a Darwin host that allows `sandbox-exec`.
+
+## Still unresolved
+
+- The generator is not a proof that every wrong program fails. The 54 specs and
+  five mutant families were written by hand and scored once.
+- The request gate covers one supported sentence. Unseen synonyms are not
+  understood.
+- The private seed defeats a non-adaptive memorizer. It does not defeat an
+  agent that can read the referee record or adapt after a failed case.
+- Hidden-effect evidence here is a local kqueue/poll experiment. It is not
+  wired into the artifact checker and it is not complete observation.
+- Linux bubblewrap execution of the new schedule was not run. Hosted Linux
+  sandbox conformance remains a refused result.
