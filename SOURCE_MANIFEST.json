@@ -242,7 +242,7 @@
     "scripts/v7/controller_observations.py": "95ead88d790c77bc777a752fa8f9fbce0b9af2a1a5dca3b3e1d6eff29215c28b",
     "scripts/v7/derive_host_planned_guest.py": "2ad6e6884cd7679aed156b61b80c947ec31d194b58752296e09d34dcd7362b8c",
     "scripts/v7/development_project.py": "df0b2e457021f60e349754f686fb0f1662eef525d68614705cf9c2540dd28025",
-    "scripts/v7/development_task_oracles.py": "908b82ed5fa403c1179c8cd600baf317dec384572fd8b22dabf9ceb54b3f4449",
+    "scripts/v7/development_task_oracles.py": "58219949c6bc2f5f9d5be151bbf7aa16779786d5ef947000d225394c525c518f",
     "scripts/v7/evidence_graph.py": "4e1d857b36755af894a9880d74501a6154aa3a1942d80e668465d3ab8dd71ee3",
     "scripts/v7/fetch_offline_coder.py": "ec41357a75016bd632f69862a222a97be651032dc83b96d3815f4c9774e08523",
     "scripts/v7/fresh_tasks/README.md": "df1550fd9de8b3ac14c5af7dd60b6bf83e812e14cd3e18fc8c67d79be30b8cee",

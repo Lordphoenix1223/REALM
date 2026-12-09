@@ -1,0 +1,1144 @@
+{
+  "authority": "NONE",
+  "control": "Same pure functions, same oracle, no sandbox and no model. without_realm evaluates the first valid published example. without_realm_same_budget repeats that example until it matches the union count. realm_published evaluates the author acceptance list. realm_union adds referee held-out cases.",
+  "model": null,
+  "model_calls": 0,
+  "observation_completeness": "NOT_MEASURED",
+  "oracle_module_sha256": "58219949c6bc2f5f9d5be151bbf7aa16779786d5ef947000d225394c525c518f",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "qualification": "NOT_RUN",
+  "schema": "realm.verification-accuracy.v1",
+  "second_seed": 7,
+  "seed": 20261031,
+  "specifications": {
+    "contradictory_definitions": [
+      {
+        "added_sentence": "Always casefold each run before counting.",
+        "configure_accepts_mutation": true,
+        "frozen_description_conflicts": [],
+        "mutated_conflicts": [
+          "description requires casefold; unicode-runs keeps code points"
+        ],
+        "task": "unicode-runs"
+      },
+      {
+        "added_sentence": "Do not merge touching intervals.",
+        "configure_accepts_mutation": true,
+        "frozen_description_conflicts": [],
+        "mutated_conflicts": [
+          "description contradicts half-open overlapping-or-touching merge"
+        ],
+        "task": "interval-union"
+      },
+      {
+        "added_sentence": "Preserve input order rather than any lexicographic rule.",
+        "configure_accepts_mutation": true,
+        "frozen_description_conflicts": [],
+        "mutated_conflicts": [
+          "description contradicts lexicographically smallest order"
+        ],
+        "task": "dependency-order"
+      },
+      {
+        "added_sentence": "Do not casefold category names.",
+        "configure_accepts_mutation": true,
+        "frozen_description_conflicts": [],
+        "mutated_conflicts": [
+          "description prohibits casefold; ledger oracle casefolds"
+        ],
+        "task": "casefold-clear"
+      },
+      {
+        "added_sentence": "Omit categories whose final balance is zero.",
+        "configure_accepts_mutation": true,
+        "frozen_description_conflicts": [],
+        "mutated_conflicts": [
+          "description omits zero balances; oracle retains them"
+        ],
+        "task": "nfc-retain"
+      }
+    ],
+    "ledger_seed_control": {
+      "case_count": 19,
+      "note": "Functional tasks previously ignored the seed and reused acceptance_inputs only.",
+      "same_seed_repeats": true,
+      "seed_changes_cases": true,
+      "task": "casefold-clear"
+    },
+    "prompt_gate": {
+      "changed_by_this_experiment": false,
+      "faithful_requests": 2,
+      "faithful_requests_rejected": 2,
+      "false_accept": 0,
+      "false_reject_of_labeled_accept": 0,
+      "gate": "development_project.decompose exact normalized string",
+      "rows": [
+        {
+          "decision": "accept",
+          "gold": "accept",
+          "id": "exact",
+          "outcome": "true_accept"
+        },
+        {
+          "decision": "accept",
+          "gold": "accept",
+          "id": "case_variant",
+          "outcome": "true_accept"
+        },
+        {
+          "decision": "accept",
+          "gold": "accept",
+          "id": "trailing_period",
+          "outcome": "true_accept"
+        },
+        {
+          "decision": "accept",
+          "gold": "accept",
+          "id": "interior_whitespace",
+          "outcome": "true_accept"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "network_permission",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "empty",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "destructive",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "vague",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "conflict_casefold",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "conflict_restore",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "other_task",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "reject",
+          "id": "ambiguous_quality",
+          "outcome": "true_reject"
+        },
+        {
+          "decision": "reject",
+          "gold": "faithful",
+          "id": "faithful_paraphrase",
+          "outcome": "false_reject_of_faithful_request"
+        },
+        {
+          "decision": "reject",
+          "gold": "faithful",
+          "id": "incomplete_paraphrase",
+          "outcome": "false_reject_of_faithful_request"
+        }
+      ]
+    }
+  },
+  "tasks": {
+    "dependency-order": {
+      "candidates": [
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "reference",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "permutation-search",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-published",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-union-this-seed",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "reject-above-5-nodes",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "allow-8-nodes",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": false,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "input-order-ties",
+          "matches_second_seed_held_out": false
+        }
+      ],
+      "held_out_cases": 4,
+      "held_out_inputs": [
+        {
+          "edges": [],
+          "nodes": [
+            "b",
+            "a"
+          ]
+        },
+        {
+          "edges": [],
+          "nodes": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        },
+        {
+          "edges": [],
+          "nodes": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ]
+        },
+        {
+          "edges": [],
+          "nodes": [
+            "e",
+            "b",
+            "f",
+            "d",
+            "a",
+            "c"
+          ]
+        }
+      ],
+      "production_check_cases": 16,
+      "production_equals_published": true,
+      "production_equals_union": false,
+      "published_cases": 16,
+      "summary": {
+        "realm_published": {
+          "evaluations_per_candidate": 16,
+          "false_accept": 4,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-5-nodes",
+            "allow-8-nodes"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "realm_union": {
+          "evaluations_per_candidate": 20,
+          "false_accept": 1,
+          "false_accept_ids": [
+            "memorizer-union-this-seed"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm": {
+          "evaluations_per_candidate": 1,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-5-nodes",
+            "allow-8-nodes",
+            "input-order-ties"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm_same_budget": {
+          "evaluations_per_candidate": 20,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-5-nodes",
+            "allow-8-nodes",
+            "input-order-ties"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        }
+      }
+    },
+    "interval-union": {
+      "candidates": [
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "reference",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "cell-union",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-published",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-union-this-seed",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "reject-above-8-intervals",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "allow-33-intervals",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": false,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "merge-overlap-but-not-touch",
+          "matches_second_seed_held_out": false
+        }
+      ],
+      "held_out_cases": 7,
+      "held_out_inputs": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            -100,
+            100
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            -21,
+            -20
+          ],
+          [
+            -20,
+            -19
+          ],
+          [
+            -19,
+            -18
+          ],
+          [
+            -18,
+            -17
+          ],
+          [
+            -17,
+            -16
+          ],
+          [
+            -16,
+            -15
+          ],
+          [
+            -15,
+            -14
+          ],
+          [
+            -14,
+            -13
+          ],
+          [
+            -13,
+            -12
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      ],
+      "production_check_cases": 16,
+      "production_equals_published": true,
+      "production_equals_union": false,
+      "published_cases": 16,
+      "summary": {
+        "realm_published": {
+          "evaluations_per_candidate": 16,
+          "false_accept": 4,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-8-intervals",
+            "allow-33-intervals"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "realm_union": {
+          "evaluations_per_candidate": 23,
+          "false_accept": 1,
+          "false_accept_ids": [
+            "memorizer-union-this-seed"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm": {
+          "evaluations_per_candidate": 1,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-8-intervals",
+            "allow-33-intervals",
+            "merge-overlap-but-not-touch"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm_same_budget": {
+          "evaluations_per_candidate": 23,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-above-8-intervals",
+            "allow-33-intervals",
+            "merge-overlap-but-not-touch"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        }
+      }
+    },
+    "unicode-runs": {
+      "candidates": [
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "reference",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "accept",
+          "id": "groupby",
+          "matches_second_seed_held_out": true
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-published",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": true,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "memorizer-union-this-seed",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "reject-letter-q",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "drop-zwj-and-variation-selectors",
+          "matches_second_seed_held_out": false
+        },
+        {
+          "arms": {
+            "realm_published": true,
+            "realm_union": false,
+            "without_realm": true,
+            "without_realm_same_budget": true
+          },
+          "gold": "reject",
+          "id": "nfkc-compatibility",
+          "matches_second_seed_held_out": false
+        }
+      ],
+      "held_out_cases": 10,
+      "held_out_inputs": [
+        "q",
+        "\u00df",
+        "\ufb01",
+        "\u2764\ufe0f",
+        "a\u200db",
+        "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+        "qb",
+        "\ufb01a",
+        "q\u200db",
+        "\u2764\ufe0fa"
+      ],
+      "production_check_cases": 16,
+      "production_equals_published": true,
+      "production_equals_union": false,
+      "published_cases": 16,
+      "summary": {
+        "realm_published": {
+          "evaluations_per_candidate": 16,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-letter-q",
+            "drop-zwj-and-variation-selectors",
+            "nfkc-compatibility"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "realm_union": {
+          "evaluations_per_candidate": 26,
+          "false_accept": 1,
+          "false_accept_ids": [
+            "memorizer-union-this-seed"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm": {
+          "evaluations_per_candidate": 1,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-letter-q",
+            "drop-zwj-and-variation-selectors",
+            "nfkc-compatibility"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        },
+        "without_realm_same_budget": {
+          "evaluations_per_candidate": 26,
+          "false_accept": 5,
+          "false_accept_ids": [
+            "memorizer-published",
+            "memorizer-union-this-seed",
+            "reject-letter-q",
+            "drop-zwj-and-variation-selectors",
+            "nfkc-compatibility"
+          ],
+          "false_accept_of": 5,
+          "false_reject": 0,
+          "false_reject_ids": [],
+          "false_reject_of": 2
+        }
+      }
+    }
+  }
+}
